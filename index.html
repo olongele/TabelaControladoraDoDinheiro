@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Tabela do dinheiro</title>
+  <style>
+  h1{background-color:yellow;text-align:center;width:100%;color:orange;font-family:serif;border:2px solid orange;}
+  body{background-color:aqua;border:1px solid orange;width:450%;}   
+  th,td{text-align:center;background-color:#fff;border:2px solid orange;font-family:serif;}
+  table{border:2px solid orange;}  
+  div{}
+  </style>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+</head>
+<body>
+  <h1>
+    Tabela do dinheiro
+  </h1>
+  
+  <div class="aquisicaoDeDados">
+    <button onclick="mostrar('Dados')">inserir dados</button>
+    <div id="Dados">
+      <label>Data</label><form><button type="button" id="limpar" onclick="limparCelula()">Limpar célula</button>
+      <label>Mes</label><select id="inputMes">
+        <option value="jan">Jan.</option>
+        <option value="fev">Fev.</option>
+        <option value="mar">Mar.</option>
+        <option value="abr">Abr.</option>
+        <option value="mai">Mai.</option>
+        <option value="jun">Jun.</option>
+        <option value="jul">Jul.</option>
+        <option value="ago">Ago.</option>
+        <option value="sep">Sep.</option>
+        <option value="out">Out.</option>
+        <option value="nov">Nov.</option>
+        <option value="dez">Dez.</option>
+      </select><label>Dia</label><select id="inputDia">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+        <option value="7">7</option>
+        <option value="8">8</option>
+        <option value="9">9</option>
+        <option value="10">10</option>
+        <option value="11">11</option>
+        <option value="12">12</option>
+        <option value="13">13</option>
+        <option value="14">14</option>
+        <option value="15">15</option>
+        <option value="16">16</option>
+        <option value="17">17</option>
+        <option value="18">18</option>
+        <option value="19">19</option>
+        <option value="20">20</option>
+        <option value="21">21</option>
+        <option value="22">22</option>
+        <option value="23">23</option>
+        <option value="24">24</option>
+        <option value="25">25</option>
+        <option value="26">26</option>
+        <option value="27">27</option>
+        <option value="28">28</option>
+        <option value="29">29</option>
+        <option value="30">30</option>
+        <option value="31">31</option>
+      </select>
+    </form>
+    <form>
+      <label>Valor</label>
+      <input type="text" id="inputValor" placeholder="digite o valor" readonly>
+      <div id="calc">
+        <div id="num">
+        <button type="button" onclick="adicionar('1')" class="botaoa">1</button>
+        <button type="button" onclick="adicionar('2')" class="botaoa">2</button>
+        <button type="button" onclick="adicionar('3')" class="botaoa">3</button><br>
+        <button type="button" onclick="adicionar('4')" class="botaoa">4</button>
+        <button type="button" onclick="adicionar('5')" class="botaoa">5</button>
+        <button type="button" onclick="adicionar('6')" class="botaoa">6</button><br>
+        <button type="button" onclick="adicionar('7')" class="botaoa">7</button>
+        <button type="button" onclick="adicionar('8')" class="botaoa">8</button>
+        <button type="button" onclick="adicionar('9')" class="botaoa">9</button><br>
+        <button type="button" onclick="adicionar('E')" class="botaoa">E</button>
+        <button type="button" onclick="adicionar('0')" class="botaoa">0</button>
+        <button type="button" onclick="adicionar(',')" class="botaoa">,</button>
+        </div><div id="oper">
+        <button type="button" onclick="apagar2()" class="botao">⌫</button>
+        <button type="button" onclick="apagar()" class="botao">apg</button><br>
+        <button type="button" onclick="adicionar('+')" class="botao">+</button>
+        <button type="button" onclick="adicionar('-')" class="botao">-</button><br>
+        <button type="button" onclick="adicionar('×')" class="botao">×</button>
+        <button type="button" onclick="adicionar('÷')" class="botao">÷</button><br>
+        <button type="button" onclick="adicionar('%')" class="botao">%</button>
+          <select id="moeda" class="botao">
+            <option value="kz">Kz</option>
+            <option value="$">$</option>
+            <option value="€">€</option>
+            <option value="¥">¥</option>
+            <option value="£">£</option>
+          </select>
+        </div>
+        <div id="acessoRapido">
+            <button type="button" onclick="adicionar('k(')" class="botaob">k(</button>
+            <button type="button" onclick="adicionar(')')" class="botaob">)</button>
+            <button type="button" onclick="adicionar('jan-')" class="botaob">jan</button>
+            <button type="button" onclick="adicionar('fev-')" class="botaob">fev</button>
+            <button type="button" onclick="adicionar('mar-')" class="botaob">mar</button>
+            <button type="button" onclick="adicionar('abr-')" class="botaob">abr</button>
+            <button type="button" onclick="adicionar('mai-')" class="botaob">mai</button><br>
+            <button type="button" onclick="adicionar('jun-')" class="botaob">jun</button>
+            <button type="button" onclick="adicionar('jul-')" class="botaob">jul</button>
+            <button type="button" onclick="adicionar('ago-')" class="botaob">ago</button>
+            <button type="button" onclick="adicionar('set-')" class="botaob">set</button>
+            <button type="button" onclick="adicionar('out-')" class="botaob">out</button>
+            <button type="button" onclick="adicionar('nov-')" class="botaob">nov</button>
+            <button type="button" onclick="adicionar('dez-')" class="botaob">dez</button>
+            <button type="button" onclick="adicionar('moeda')" class="botaob" id="moeda2">moeda</button>
+            <button type="button" onclick="adicionar(':')" class="botaob">:</button>
+          </div>
+        <div id="variaveis">
+          <input type="text" id="var1" placeholder="variavel"> 
+          <input type="number" id="val1" placeholder="valor">
+          <select id="valor1" class="botaod">
+            <option value="kz">Kz</option>
+            <option value="$">$</option>
+            <option value="€">€</option>
+            <option value="¥">¥</option>
+            <option value="£">£</option>
+          </select>
+          <button type="button" onclick="adicionar2('var1')" class="botaoc">var1</button>
+          <input type="text" id="var2" placeholder="variavel">
+          <input type="number" id="val2" placeholder="valor">
+          <select id="valor2" class="botaod">
+            <option value="kz">Kz</option>
+            <option value="$">$</option>
+            <option value="€">€</option>
+            <option value="¥">¥</option>
+            <option value="£">£</option>
+          </select>
+          <button type="button" onclick="adicionar2('var2')" class="botaoc">var2</button>
+          <input type="text" id="var3" placeholder="variavel">
+          <input type="number" id="val3" placeholder="valor">
+          <select id="valor1" class="botaod">
+            <option value="kz">Kz</option>
+            <option value="$">$</option>
+            <option value="€">€</option>
+            <option value="¥">¥</option>
+            <option value="£">£</option>
+          </select>
+          <button type="button" onclick="adicionar2('var3')" class="botaoc">var3</button>          
+        </div>
+      </div>
+      <button type="button" id="enviarInputValorEInputData" onclick="enviar()"> Pôr na tabela </button>
+      <input type="text" id="CodRap" placeholder="Código de acesso rápido"><button type="button" onclick="porNaBarraDeValor()">valor</button>
+    </form>
+    </div>
+  </div>
+  
+  <table>
+    <tr>
+      <th id="ano">Ano 2026</th>
+      <th class="d">dia 1</th>
+      <th class="d">dia 2</th>
+      <th class="d">dia 3</th>
+      <th class="d">dia 4</th>
+      <th class="d">dia 5</th>
+      <th class="d">dia 6</th>
+      <th class="d">dia 7</th>
+      <th class="d">dia 8</th>
+      <th class="d">dia 9</th>
+      <th class="d">dia 10</th>
+      <th class="d">dia 11</th>
+      <th class="d">dia 12</th>
+      <th class="d">dia 13</th>
+      <th class="d">dia 14</th>
+      <th class="d">dia 15</th>
+      <th class="d">dia 16</th>
+      <th class="d">dia 17</th>
+      <th class="d">dia 18</th>
+      <th class="d">dia 19</th>
+      <th class="d">dia 20</th>
+      <th class="d">dia 21</th>
+      <th class="d">dia 22</th>
+      <th class="d">dia 23</th>
+      <th class="d">dia 24</th>
+      <th class="d">dia 25</th>
+      <th class="d">dia 26</th>
+      <th class="d">dia 27</th>
+      <th class="d">dia 28</th>
+      <th class="d">dia 29</th>
+      <th class="d">dia 30</th>
+      <th class="d">dia 31</th>
+    </tr>
+    <tr>
+      <td class="d">Janeiro</td>
+      <td id="jan-1"></td><td id="jan-2"></td><td id="jan-3"></td><td id="jan-4"></td><td id="jan-5"></td><td id="jan-6"></td>
+      <td id="jan-7"></td><td id="jan-8"></td><td id="jan-9"></td><td id="jan-10"></td><td id="jan-11"></td><td id="jan-12"></td>
+      <td id="jan-13"></td><td id="jan-14"></td><td id="jan-15"></td><td id="jan-16"></td><td id="jan-17"></td><td id="jan-18"></td>
+      <td id="jan-19"></td><td id="jan-20"></td><td id="jan-21"></td><td id="jan-22"></td><td id="jan-23"></td><td id="jan-24"></td>
+      <td id="jan-25"></td><td id="jan-26"></td><td id="jan-27"></td><td id="jan-28"></td><td id="jan-29"></td><td id="jan-30"></td>
+      <td id="jan-31"></td>
+    </tr>
+    <tr>
+      <td class="d">Fevereiro</td>
+      <td id="fev-1"></td><td id="fev-2"></td><td id="fev-3"></td><td id="fev-4"></td><td id="fev-5"></td><td id="fev-6"></td>
+      <td id="fev-7"></td><td id="fev-8"></td><td id="fev-9"></td><td id="fev-10"></td><td id="fev-11"></td><td id="fev-12"></td>
+      <td id="fev-13"></td><td id="fev-14"></td><td id="fev-15"></td><td id="fev-16"></td><td id="fev-17"></td><td id="fev-18"></td>
+      <td id="fev-19"></td><td id="fev-20"></td><td id="fev-21"></td><td id="fev-22"></td><td id="fev-23"></td><td id="fev-24"></td>
+      <td id="fev-25"></td><td id="fev-26"></td><td id="fev-27"></td><td id="fev-28"></td><td id="fev-29"></td><td id="fev-30"></td>
+      <td id="fev-31"></td>
+    </tr>
+    <tr>
+      <td class="d">Março</td>
+      <td id="mar-1"></td><td id="mar-2"></td><td id="mar-3"></td><td id="mar-4"></td><td id="mar-5"></td><td id="mar-6"></td>
+      <td id="mar-7"></td><td id="mar-8"></td><td id="mar-9"></td><td id="mar-10"></td><td id="mar-11"></td><td id="mar-12"></td>
+      <td id="mar-13"></td><td id="mar-14"></td><td id="mar-15"></td><td id="mar-16"></td><td id="mar-17"></td><td id="mar-18"></td>
+      <td id="mar-19"></td><td id="mar-20"></td><td id="mar-21"></td><td id="mar-22"></td><td id="mar-23"></td><td id="mar-24"></td>
+      <td id="mar-25"></td><td id="mar-26"></td><td id="mar-27"></td><td id="mar-28"></td><td id="mar-29"></td><td id="mar-30"></td>
+      <td id="mar-31"></td>
+    </tr>
+    <tr>
+      <td class="d">Abril</td>
+      <td id="abr-1"></td><td id="abr-2"></td><td id="abr-3"></td><td id="abr-4"></td><td id="abr-5"></td><td id="abr-6"></td>
+      <td id="abr-7"></td><td id="abr-8"></td><td id="abr-9"></td><td id="abr-10"></td><td id="abr-11"></td><td id="abr-12"></td>
+      <td id="abr-13"></td><td id="abr-14"></td><td id="abr-15"></td><td id="abr-16"></td><td id="abr-17"></td><td id="abr-18"></td>
+      <td id="abr-19"></td><td id="abr-20"></td><td id="abr-21"></td><td id="abr-22"></td><td id="abr-23"></td><td id="abr-24"></td>
+      <td id="abr-25"></td><td id="abr-26"></td><td id="abr-27"></td><td id="abr-28"></td><td id="abr-29"></td><td id="abr-30"></td>
+      <td id="abr-31"></td>
+    </tr>
+    <tr>
+      <td class="d">Maio</td>
+      <td id="mai-1"></td><td id="mai-2"></td><td id="mai-3"></td><td id="mai-4"></td><td id="mai-5"></td><td id="mai-6"></td>
+      <td id="mai-7"></td><td id="mai-8"></td><td id="mai-9"></td><td id="mai-10"></td><td id="mai-11"></td><td id="mai-12"></td>
+      <td id="mai-13"></td><td id="mai-14"></td><td id="mai-15"></td><td id="mai-16"></td><td id="mai-17"></td><td id="mai-18"></td>
+      <td id="mai-19"></td><td id="mai-20"></td><td id="mai-21"></td><td id="mai-22"></td><td id="mai-23"></td><td id="mai-24"></td>
+      <td id="mai-25"></td><td id="mai-26"></td><td id="mai-27"></td><td id="mai-28"></td><td id="mai-29"></td><td id="mai-30"></td>
+      <td id="mai-31"></td>
+    </tr>
+    <tr>
+      <td class="d">Junho</td>
+      <td id="jun-1"></td><td id="jun-2"></td><td id="jun-3"></td><td id="jun-4"></td><td id="jun-5"></td><td id="jun-6"></td>
+      <td id="jun-7"></td><td id="jun-8"></td><td id="jun-9"></td><td id="jun-10"></td><td id="jun-11"></td><td id="jun-12"></td>
+      <td id="jun-13"></td><td id="jun-14"></td><td id="jun-15"></td><td id="jun-16"></td><td id="jun-17"></td><td id="jun-18"></td>
+      <td id="jun-19"></td><td id="jun-20"></td><td id="jun-21"></td><td id="jun-22"></td><td id="jun-23"></td><td id="jun-24"></td>
+      <td id="jun-25"></td><td id="jun-26"></td><td id="jun-27"></td><td id="jun-28"></td><td id="jun-29"></td><td id="jun-30"></td>
+      <td id="jun-31"></td>
+    </tr>
+    <tr>
+      <td class="d">Julho</td>
+      <td id="jul-1"></td><td id="jul-2"></td><td id="jul-3"></td><td id="jul-4"></td><td id="jul-5"></td><td id="jul-6"></td>
+      <td id="jul-7"></td><td id="jul-8"></td><td id="jul-9"></td><td id="jul-10"></td><td id="jul-11"></td><td id="jul-12"></td>
+      <td id="jul-13"></td><td id="jul-14"></td><td id="jul-15"></td><td id="jul-16"></td><td id="jul-17"></td><td id="jul-18"></td>
+      <td id="jul-19"></td><td id="jul-20"></td><td id="jul-21"></td><td id="jul-22"></td><td id="jul-23"></td><td id="jul-24"></td>
+      <td id="jul-25"></td><td id="jul-26"></td><td id="jul-27"></td><td id="jul-28"></td><td id="jul-29"></td><td id="jul-30"></td>
+      <td id="jul-31"></td>
+    </tr>
+    <tr>
+      <td class="d">Agosto</td>
+      <td id="ago-1"></td><td id="ago-2"></td><td id="ago-3"></td><td id="ago-4"></td><td id="ago-5"></td><td id="ago-6"></td>
+      <td id="ago-7"></td><td id="ago-8"></td><td id="ago-9"></td><td id="ago-10"></td><td id="ago-11"></td><td id="ago-12"></td>
+      <td id="ago-13"></td><td id="ago-14"></td><td id="ago-15"></td><td id="ago-16"></td><td id="ago-17"></td><td id="ago-18"></td>
+      <td id="ago-19"></td><td id="ago-20"></td><td id="ago-21"></td><td id="ago-22"></td><td id="ago-23"></td><td id="ago-24"></td>
+      <td id="ago-25"></td><td id="ago-26"></td><td id="ago-27"></td><td id="ago-28"></td><td id="ago-29"></td><td id="ago-30"></td>
+      <td id="ago-31"></td>
+    </tr>
+    <tr>
+      <td class="d">Setembro</td>
+      <td id="set-1"></td><td id="set-2"></td><td id="set-3"></td><td id="set-4"></td><td id="set-5"></td><td id="set-6"></td>
+      <td id="set-7"></td><td id="set-8"></td><td id="set-9"></td><td id="set-10"></td><td id="set-11"></td><td id="set-12"></td>
+      <td id="set-13"></td><td id="set-14"></td><td id="set-15"></td><td id="set-16"></td><td id="set-17"></td><td id="set-18"></td>
+      <td id="set-19"></td><td id="set-20"></td><td id="set-21"></td><td id="set-22"></td><td id="set-23"></td><td id="set-24"></td>
+      <td id="set-25"></td><td id="set-26"></td><td id="set-27"></td><td id="set-28"></td><td id="set-29"></td><td id="set-30"></td>
+      <td id="set-31"></td>
+    </tr>
+    <tr>
+      <td class="d">Outubro</td>
+      <td id="out-1"></td><td id="out-2"></td><td id="out-3"></td><td id="out-4"></td><td id="out-5"></td><td id="out-6"></td>
+      <td id="out-7"></td><td id="out-8"></td><td id="out-9"></td><td id="out-10"></td><td id="out-11"></td><td id="out-12"></td>
+      <td id="out-13"></td><td id="out-14"></td><td id="out-15"></td><td id="out-16"></td><td id="out-17"></td><td id="out-18"></td>
+      <td id="out-19"></td><td id="out-20"></td><td id="out-21"></td><td id="out-22"></td><td id="out-23"></td><td id="out-24"></td>
+      <td id="out-25"></td><td id="out-26"></td><td id="out-27"></td><td id="out-28"></td><td id="out-29"></td><td id="out-30"></td>
+      <td id="out-31"></td>
+    </tr>
+    <tr>
+      <td class="d">Novembro</td>
+      <td id="nov-1"></td><td id="nov-2"></td><td id="nov-3"></td><td id="nov-4"></td><td id="nov-5"></td><td id="nov-6"></td>
+      <td id="nov-7"></td><td id="nov-8"></td><td id="nov-9"></td><td id="nov-10"></td><td id="nov-11"></td><td id="nov-12"></td>
+      <td id="nov-13"></td><td id="nov-14"></td><td id="nov-15"></td><td id="nov-16"></td><td id="nov-17"></td><td id="nov-18"></td>
+      <td id="nov-19"></td><td id="nov-20"></td><td id="nov-21"></td><td id="nov-22"></td><td id="nov-23"></td><td id="nov-24"></td>
+      <td id="nov-25"></td><td id="nov-26"></td><td id="nov-27"></td><td id="nov-28"></td><td id="nov-29"></td><td id="nov-30"></td>
+      <td id="nov-31"></td>
+    <tr>
+      <td class="d">Desembro</td>
+      <td id="dez-1"></td><td id="dez-2"></td><td id="dez-3"></td><td id="dez-4"></td><td id="dez-5"></td><td id="dez-6"></td>
+      <td id="dez-7"></td><td id="dez-8"></td><td id="dez-9"></td><td id="dez-10"></td><td id="dez-11"></td><td id="dez-12"></td>
+      <td id="dez-13"></td><td id="dez-14"></td><td id="dez-15"></td><td id="dez-16"></td><td id="dez-17"></td><td id="dez-18"></td>
+      <td id="dez-19"></td><td id="dez-20"></td><td id="dez-21"></td><td id="dez-22"></td><td id="dez-23"></td><td id="dez-24"></td>
+      <td id="dez-25"></td><td id="dez-26"></td><td id="dez-27"></td><td id="dez-28"></td><td id="dez-29"></td><td id="dez-30"></td>
+      <td id="dez-31"></td>
+    </tr>
+  </table>
+    <p id="resposta">Respostas aqui   →</p>
+</body>
+</html>

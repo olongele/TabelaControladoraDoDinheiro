@@ -1,0 +1,23 @@
+#Dados{
+  color: orange;background-color:yellow;border:2px solid orange;
+  width: 20%;input,select{
+    border: 1px solid orange;text-align: center;background-color: aqua;
+    color: orange;font-family: serif;
+  }text-align:center;font-family: serif;
+}
+button{background-color:orange;color:aqua;
+    
+  }
+p{background-color:yellow;color:orange;border:1px solid orange;}
+#Dados{display: none;}
+#calc{background-color:orange;}
+#num,#oper{background-color:orange;border: 1px solid orange;float: left;width:49.68%;}
+#acessoRapido{background-color:orange;border: 1px solid orange;width: 100%;}
+.botaoa{width:30%;}
+.botao{width:48%;}
+.botaob{width:12.285714285714286%;}#moeda2{width: 20%;}
+#enviarInputValorEInputData{width: 90%;}
+#fev-29,#fev-30,#fev-31,#abr-31,#jun-31,#set-31,#nov-31{background-color:gray;}
+.d{background-color: yellow;}#ano{background-color: orange;}table{width: 100%;}
+#var1,#var2,#var3,#valor1,#valor2,#valor3,#val1,#val2,#val3{width:35%;border: 1px solid orange;}
+.botaod{display: none;}
